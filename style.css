@@ -33,7 +33,7 @@ h1, h2, h3 { text-wrap: balance; }
 p { margin: 0 0 14px; }
 p, li { text-wrap: pretty; }
 b, strong { font-weight: 650; }
-[lang="zh-CN"], .hl, .venue { white-space: nowrap; }
+[lang="zh-CN"], .hl, .nowrap { white-space: nowrap; }
 
 a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
 a:hover { color: var(--title); text-decoration-color: currentColor; }

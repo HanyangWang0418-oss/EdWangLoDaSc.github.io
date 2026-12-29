@@ -1,205 +1,160 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hanyang Wang 王汉扬</title>
-    <meta name="description" content="Hanyang Wang builds learning algorithms, data engines, evaluation systems, and production reinforcement-learning systems for intelligent agents." />
-    <meta property="og:title" content="Hanyang Wang 王汉扬" />
-    <meta property="og:description" content="Learning algorithms, data engines, evaluation systems, and production RL for intelligent agents." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Hanyang Wang 王汉扬" />
-    <meta name="twitter:description" content="Learning algorithms, data engines, evaluation systems, and production RL for intelligent agents." />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://hanyangwang0418-oss.github.io/EdWangLoDaSc.github.io/" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <div>
-          <h1 id="page-title">Hanyang Wang <span class="chinese-name" lang="zh-CN">王汉扬</span></h1>
-          <p class="email">hanyangw [at] uchicago [dot] edu</p>
-          <p class="intro-lead">I build learning algorithms, data engines, evaluation systems, and production reinforcement-learning systems for intelligent agents.</p>
-          <p>I am an M.S. candidate in Data Science (Artificial Intelligence) at the University of Chicago and currently work with Meituan's LongCat team on foundation-model agentic coding. My work focuses on data efficiency, post-training, long-horizon credit assignment, agent harnesses, and executable training data.</p>
-          <p>Previously, I built post-training methods at Microsoft AI, a production recommendation policy at Tencent, coding-model evaluation and preference-data systems at ByteDance, and foundation-model benchmarks at Xiaohongshu.</p>
-          <nav class="profile-links" aria-label="Profile links">
-            <a href="Hanyang_Wang_CV.pdf" target="_blank">CV</a><span>/</span>
-            <a href="https://github.com/EdWangLoDaSc" target="_blank" rel="noreferrer">GitHub</a><span>/</span>
-            <a href="https://scholar.google.com/scholar?q=%22Hanyang+Wang%22+Text2Grad" target="_blank" rel="noreferrer">Google Scholar</a><span>/</span>
-            <a href="https://www.linkedin.com/in/hanyang-wang-950623252" target="_blank" rel="noreferrer">LinkedIn</a>
-          </nav>
-          <nav class="section-links" aria-label="Page sections">
-            <a href="#builds">Selected builds</a>
-            <a href="#experience">Experience</a>
-            <a href="#publications">Publications</a>
-          </nav>
-        </div>
-        <div class="portrait-placeholder" aria-label="Portrait placeholder"><span>HW</span></div>
-      </section>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanyang Wang</title>
+<meta name="description" content="Hanyang Wang: LLM post-training, agentic reinforcement learning, and data efficiency.">
+<meta property="og:title" content="Hanyang Wang">
+<meta property="og:description" content="LLM post-training, agentic reinforcement learning, and data efficiency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hanyangwang0418-oss.github.io/EdWangLoDaSc.github.io/">
+<meta property="og:image" content="https://hanyangwang0418-oss.github.io/EdWangLoDaSc.github.io/photo.jpg">
+<link rel="canonical" href="https://hanyangwang0418-oss.github.io/EdWangLoDaSc.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<h1>Hanyang Wang</h1>
+<div class="columns">
 
-      <section id="builds" aria-labelledby="builds-title">
-        <h2 id="builds-title">Selected Builds</h2>
-        <p class="section-intro">A selection of systems and research projects I personally built or co-built. The descriptions below separate the artifact, the hard part, the measured outcome, and the technical takeaway.</p>
+<aside>
+  <img src="photo.jpg" width="560" height="560" alt="Portrait of Hanyang Wang">
+  <div class="facts">
+    <p><strong>My name in Chinese</strong>: <span lang="zh-CN">王汉扬</span></p>
+    <p><strong>Email</strong>: <a class="plain" href="mailto:hanyangw@uchicago.edu">hanyangw@uchicago.edu</a></p>
+    <p><strong>Location</strong>: Chicago</p>
+  </div>
+  <nav aria-label="Profiles">
+    <a class="card yellow" href="https://scholar.google.com/citations?user=0DykTMgAAAAJ&amp;hl=en"><span aria-hidden="true">🎓</span><u>Google Scholar</u></a>
+    <a class="card blue" href="https://github.com/HanyangWang0418-oss"><span aria-hidden="true">💻</span><u>GitHub</u></a>
+    <a class="card green" href="https://www.linkedin.com/in/hanyang-wang-950623252"><span aria-hidden="true">💼</span><u>LinkedIn</u></a>
+  </nav>
+</aside>
 
-        <div class="build-list">
-          <article class="build-item" id="divopd">
-            <header class="build-header">
-              <p class="build-index">01 / 08 · 2026 · Lead</p>
-              <h3>DivOPD</h3>
-              <p class="build-subtitle">A rollout-aware batch composer for on-policy distillation of multi-turn agents.</p>
-            </header>
-            <div class="build-story">
-              <div><h4>I built</h4><p>The learner-side validate-cover-focus pipeline: reject turns with no valid teacher signal, sample trajectories before turns to preserve rollout coverage, cap per-rollout contribution, then prioritize turns with high sampled forward KL.</p></div>
-              <div><h4>Hard part</h4><p>A nominal 64-turn batch often represented only 4–8 effective rollouts. One rollout could contribute 24–40% of all tokens, while up to 27.8% of turns had no valid supervision. The loss looked correct, but the update unit was badly composed.</p></div>
-              <div><h4>Result</h4><p>Without changing the model, loss, optimizer, or rollout procedure, mean peak success increased from 77.4% to 83.7% across six 1.5B–7B settings and three environments. Average time-to-target improved by 1.78×.</p></div>
-              <div><h4>Takeaway</h4><p>For long-horizon agent training, batch composition is part of the learning algorithm. Which trajectories share an update can matter as much as the objective applied to them.</p></div>
-            </div>
-            <div class="build-links"><a href="experience/meituan/">Work context</a><span>Paper under review</span></div>
-          </article>
+<main>
+<section>
+  <h2><span aria-hidden="true">👋</span> Hi!</h2>
+  <p>I am Hanyang Wang, a master's student in Data Science (Artificial Intelligence) at the University of Chicago. I currently work on agentic coding for foundation models with the LongCat team at Meituan. Previously, I interned at Microsoft, Tencent, ByteDance, and Xiaohongshu. Before UChicago, I received my B.Sc. in Statistics from the University of Nottingham and spent a semester as an exchange student at the University of Hong Kong.</p>
 
-          <article class="build-item" id="bipace">
-            <header class="build-header">
-              <p class="build-index">02 / 08 · 2026 · First author</p>
-              <h3>BiPACE</h3>
-              <p class="build-subtitle">A critic-free advantage estimator for long-horizon LLM agents.</p>
-            </header>
-            <div class="build-story">
-              <div><h4>I built</h4><p>BiGPO groups behaviorally similar states using the actor's hidden-state geometry. PACE then estimates action-conditioned peer baselines inside each state group, producing local counterfactual credit without a learned critic or additional rollouts.</p></div>
-              <div><h4>Hard part</h4><p>Exact observation hashing created singleton groups with no learning signal, while a single group mean mixed state value with action quality. The estimator's comparison unit was wrong on both sides.</p></div>
-              <div><h4>Result</h4><p>On ALFWorld with Qwen2.5-7B, success increased from GiGPO's 90.8% to 97.1 ± 0.9%. At 1.5B scale, BiPACE reached 93.5 ± 1.2% versus 86.7%, and transferred to WebShop and TextCraft.</p></div>
-              <div><h4>Takeaway</h4><p>Useful credit comes from comparing actions taken in behaviorally equivalent states—not merely states with identical surface observations.</p></div>
-            </div>
-            <div class="build-links"><a href="https://arxiv.org/abs/2606.25556" target="_blank" rel="noreferrer">Paper</a><a href="https://github.com/TianxiangZhao/BiPACE" target="_blank" rel="noreferrer">Code</a></div>
-          </article>
+  <div class="callout">
+    <span class="icon" aria-hidden="true">🌱</span>
+    <div>
+      <h3>What's New</h3>
+      <ul class="news">
+        <li><b>DivOPD</b>, a rollout-aware batch composer for on-policy distillation of multi-turn agents, is accepted to <em class="hl">ICLR 2027</em>.</li>
+        <li>Our study of <b>reward hacking in RL post-training</b> is accepted to the AAAI 2027 Trust4RSI-Agent Workshop.</li>
+        <li><a href="https://arxiv.org/abs/2602.08234"><b>SkillRL</b></a> (<a href="https://github.com/aiming-lab/SkillRL">code</a>), which evolves agents through a growing library of skills, is accepted to <em class="hl">NeurIPS 2026</em>.</li>
+        <li>Released <a href="https://arxiv.org/abs/2606.25556"><b>BiPACE</b></a> (<a href="https://github.com/TianxiangZhao/BiPACE">code</a>), a critic-free method for credit assignment in long-horizon LLM agents.</li>
+        <li><a href="https://arxiv.org/abs/2505.22338"><b>Text2Grad</b></a> (<a href="https://github.com/microsoft/Text2Grad">code</a>), reinforcement learning from natural language feedback, appeared at <em class="hl">ICLR 2026</em>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-          <article class="build-item" id="longcat-data">
-            <header class="build-header">
-              <p class="build-index">03 / 08 · 2026 · Builder</p>
-              <h3>LongCat2.5 Agentic Data Engine</h3>
-              <p class="build-subtitle">Executable SWE-SQL and OfficeQA-Pro training environments on Harbor.</p>
-            </header>
-            <div class="build-story">
-              <div><h4>I built</h4><p>Task environments and an auditable pipeline covering multi-source document sampling, K3 question generation and solving, independent validation, programmatic answer recomputation, structured rubrics, and trajectory distillation.</p></div>
-              <div><h4>Hard part</h4><p>Generated office and SQL tasks can look plausible while containing ambiguous questions, unverifiable answers, or broken execution paths. Quality had to be established by independent solving and recomputation, not style alone.</p></div>
-              <div><h4>Result</h4><p>The pipeline produced 9,000 agentic tasks. Distilled K3 trajectories used to fine-tune Flash-26B-DSA improved OfficeQA-Pro Full from 46.6% to 60.2%, a gain of 13.5 percentage points.</p></div>
-              <div><h4>Takeaway</h4><p>For agent data, executability and auditability are product features. A smaller verifiable task set is more useful than a larger collection of plausible prompts.</p></div>
-            </div>
-            <div class="build-links"><a href="experience/meituan/">Work context</a></div>
-          </article>
+<section>
+  <h2><span aria-hidden="true">🌋</span> Research Interests</h2>
+  <p>I work on post-training for large language models, with a focus on agents that act over many steps. In these settings feedback is sparse, rollouts are expensive, and it is hard to tell which action mattered. My work spans three areas:</p>
+  <ul class="areas">
+    <li><b>Better learning signals for RL</b>
+      <ul>
+        <li>Turning written critiques into span-level gradients (<a href="https://arxiv.org/abs/2505.22338">Text2Grad</a>)</li>
+        <li>Assigning credit to individual actions without a critic or extra rollouts (<a href="https://arxiv.org/abs/2606.25556">BiPACE</a>)</li>
+      </ul>
+    </li>
+    <li><b>Getting more out of agent experience</b>
+      <ul>
+        <li>Choosing which turns share an update in on-policy distillation (<a href="#divopd">DivOPD</a>)</li>
+        <li>Distilling trajectories into reusable skills that evolve with the policy (<a href="https://arxiv.org/abs/2602.08234">SkillRL</a>)</li>
+        <li>Synthesizing executable, verifiable tasks and environments for agent training</li>
+      </ul>
+    </li>
+    <li><b>Understanding how models behave during training and reasoning</b>
+      <ul>
+        <li>When reward hacking starts, how far it spreads, and what remains after repair (<a href="#reward-hacking">Reward Hacking</a>)</li>
+        <li>Why models know an answer before they can state it (<a href="https://arxiv.org/abs/2604.06613">Detection-Extraction Gap</a>)</li>
+      </ul>
+    </li>
+  </ul>
+</section>
 
-          <article class="build-item" id="text2grad">
-            <header class="build-header">
-              <p class="build-index">04 / 08 · 2025 · First author</p>
-              <h3>Text2Grad</h3>
-              <p class="build-subtitle">Reinforcement learning from natural-language feedback.</p>
-            </header>
-            <div class="build-story">
-              <div><h4>I built</h4><p>A semantic-alignment → reward-mapping → gradient-propagation loop that links phrases in a critique to the responsible token spans and converts that alignment into localized differentiable learning signals.</p></div>
-              <div><h4>Hard part</h4><p>Scalar rewards say whether an answer failed but not where or why. Free-form critiques contain that information, but they must be aligned to exact spans before they can update model parameters safely.</p></div>
-              <div><h4>Result</h4><p>Text2Grad outperformed PPO, DPO, and PRM-PPO across summarization, code generation, and open-domain QA: BLEU +25.3%, HumanEval+ +3.6, AlpacaEval +2.3, and 22% faster convergence.</p></div>
-              <div><h4>Takeaway</h4><p>Natural language can be more than an explanation layer. With explicit alignment, it becomes a precise optimization interface.</p></div>
-            </div>
-            <div class="build-links"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/52fbb930ec6941099f1384321d8b9461-Abstract-Conference.html" target="_blank" rel="noreferrer">Paper</a><a href="https://github.com/microsoft/Text2Grad" target="_blank" rel="noreferrer">Code</a><a href="experience/microsoft/">Work context</a></div>
-          </article>
+<section>
+  <h2><span aria-hidden="true">📜</span> Publications</h2>
+  <p>Please see my <a href="https://scholar.google.com/citations?user=0DykTMgAAAAJ&amp;hl=en">Google Scholar</a> for the full list.<br>(*: equal contribution, †: corresponding author)</p>
 
-          <article class="build-item" id="drl-put">
-            <header class="build-header">
-              <p class="build-index">05 / 08 · 2025 · End-to-end owner</p>
-              <h3>DRL-PUT</h3>
-              <p class="build-subtitle">A production RL policy for personalized multi-objective ad ranking.</p>
-            </header>
-            <div class="build-story">
-              <div><h4>I built</h4><p>The offline-training-to-online-serving stack: a personalized reward combining revenue and user value, a REINFORCE policy, continuous-action discretization, and grouped utility weights for real-time inference.</p></div>
-              <div><h4>Hard part</h4><p>The policy had to balance click, conversion, impression, and revenue objectives under sparse, high-variance rewards, user heterogeneity, seasonal drift, and production latency constraints at more than 100 million MAU.</p></div>
-              <div><h4>Result</h4><p>A 25% traffic A/B test at billion-impression scale delivered CTR +9.7%, CTR30 +7.7%, and CVR +1.26%, with no significant regression in core revenue metrics.</p></div>
-              <div><h4>Takeaway</h4><p>The best algorithm is the one that survives the reward distribution, action-space constraints, and serving path. Production design narrowed the research choice.</p></div>
-            </div>
-            <div class="build-links"><a href="experience/tencent/">Work context</a></div>
-          </article>
+  <article id="divopd">
+    <h3>DivOPD: Rollout-Aware Batch Composition for On-Policy Distillation of Multi-Turn Agents</h3>
+    <p><b>Hanyang Wang</b>, Zeyuan Liu, Jingqing Ruan, Zhengyu Chen, Zhizhao Zeng</p>
+    <p><em class="hl">ICLR 2027</em>.</p>
+  </article>
+  <article id="reward-hacking">
+    <h3>Reward Hacking in RL Post-Training: When It Starts, How Far It Spreads, and What Remains After Repair</h3>
+    <p><b>Hanyang Wang</b>, Zeyuan Liu, Jingqing Ruan, Zhengyu Chen, Zhizhao Zeng</p>
+    <p>AAAI 2027 Trust4RSI-Agent Workshop.</p>
+  </article>
+  <article>
+    <h3>SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning</h3>
+    <p>Peng Xia*, Jianwen Chen*, <b>Hanyang Wang*</b>, Jiaqi Liu, Kaide Zeng, Yu Wang, Siwei Han, Yiyang Zhou, Xujiang Zhao, Haifeng Chen, Zeyu Zheng, Cihang Xie, Huaxiu Yao</p>
+    <p><em class="hl">NeurIPS 2026</em>. [<a href="https://arxiv.org/abs/2602.08234">paper</a>][<a href="https://github.com/aiming-lab/SkillRL">code</a>]</p>
+  </article>
+  <article>
+    <h3>BiPACE: Bisimulation-Guided Policy Optimization with Action Counterfactual Estimation for LLM Agents</h3>
+    <p><b>Hanyang Wang</b>, Weijieying Ren, Yuxiang Zhang, Ding Cao, Zhizhao Zeng, Ke Zeng, Tianxiang Zhao</p>
+    <p>Preprint, 2026. [<a href="https://arxiv.org/abs/2606.25556">paper</a>][<a href="https://github.com/TianxiangZhao/BiPACE">code</a>]</p>
+  </article>
+  <article>
+    <h3>The Detection-Extraction Gap: Models Know the Answer Before They Can Say It</h3>
+    <p><b>Hanyang Wang</b>, Mingxuan Zhu</p>
+    <p>Preprint, 2026. [<a href="https://arxiv.org/abs/2604.06613">paper</a>][<a href="https://github.com/HanyangWang0418-oss/know2say">code</a>]</p>
+  </article>
+  <article>
+    <h3>Text2Grad: Reinforcement Learning from Natural Language Feedback</h3>
+    <p><b>Hanyang Wang</b>, Lu Wang†, Chaoyun Zhang, Tianjun Mao, Si Qin, Qingwei Lin, Saravan Rajmohan, Dongmei Zhang</p>
+    <p><em class="hl">ICLR 2026</em>. [<a href="https://arxiv.org/abs/2505.22338">paper</a>][<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/52fbb930ec6941099f1384321d8b9461-Abstract-Conference.html">proceedings</a>][<a href="https://github.com/microsoft/Text2Grad">code</a>]</p>
+  </article>
+  <article>
+    <h3>Dynamical System Prediction from Sparse Observations Using Deep Neural Networks with Voronoi Tessellation and Physics Constraint</h3>
+    <p><b>Hanyang Wang</b>, Hao Zhou, Sibo Cheng</p>
+    <p>Computer Methods in Applied Mechanics and Engineering 432, 2024. [<a href="https://doi.org/10.1016/j.cma.2024.117339">paper</a>][<a href="https://arxiv.org/abs/2409.00458">arXiv</a>]</p>
+  </article>
+  <article>
+    <h3>Prob-cGAN: A Probabilistic Conditional Generative Adversarial Network for LSD1 Inhibitor Activity Prediction</h3>
+    <p><b>Hanyang Wang</b></p>
+    <p>Preprint, 2024. [<a href="https://arxiv.org/abs/2411.15483">paper</a>]</p>
+  </article>
+</section>
 
-          <article class="build-item" id="code-eval">
-            <header class="build-header">
-              <p class="build-index">06 / 08 · 2024 · Lead</p>
-              <h3>Code-IDE Evaluation & Data Engine</h3>
-              <p class="build-subtitle">Automated evaluation and traceable preference data for coding assistants.</p>
-            </header>
-            <div class="build-story">
-              <div><h4>I built</h4><p>A hybrid benchmark using chain-of-thought reasoning and self-reflection to score readability, style, and intent alignment, plus a reverse-distillation pipeline that mapped production failures to error types, repair paths, and training labels.</p></div>
-              <div><h4>Hard part</h4><p>Evaluation had to track human judgment while remaining fast enough to compare 8–10 candidate models. Training negatives also had to isolate a useful failure instead of bundling many unrelated errors.</p></div>
-              <div><h4>Result</h4><p>The evaluator reached 0.85+ Spearman correlation with human rankings and reduced turnaround from 2–3 days to hours. Step-level DPO and staged curriculum improved robustness on difficult boundary cases.</p></div>
-              <div><h4>Takeaway</h4><p>Evaluation and data design are one system: a useful evaluator should not only rank models, but also explain how failures become targeted training examples.</p></div>
-            </div>
-            <div class="build-links"><a href="experience/bytedance/">Work context</a></div>
-          </article>
+<section>
+  <h2><span aria-hidden="true">💼</span> Experience</h2>
+  <ul class="timeline">
+    <li><span class="date">2026/06 – now</span><div><b>Meituan</b>, LongCat<br>Agentic coding for foundation models: agentic RL, on-policy distillation, and training data synthesis.</div></li>
+    <li><span class="date">2025/06 – 2025/09</span><div><b>Tencent</b>, CDG Advertising<br>Reinforcement learning for multi-objective ad ranking in WeChat, from offline training to online serving.</div></li>
+    <li><span class="date">2025/01 – 2025/06</span><div><b>Microsoft</b>, Microsoft AI<br>Post-training with natural language feedback, which became Text2Grad.</div></li>
+    <li><span class="date">2024/09 – 2025/01</span><div><b>ByteDance</b>, Doubao-Trae<br>Automated evaluation and preference data for coding models.</div></li>
+    <li><span class="date">2024/07 – 2024/09</span><div><b>Xiaohongshu</b>, Hi-Lab<br>Language and multimodal model evaluation, with contributions to OpenCompass.</div></li>
+  </ul>
+</section>
 
-          <article class="build-item" id="skillrl">
-            <header class="build-header">
-              <p class="build-index">07 / 08 · 2026 · Equal contributor</p>
-              <h3>SkillRL</h3>
-              <p class="build-subtitle">A recursively evolving skill memory for LLM agents.</p>
-            </header>
-            <div class="build-story">
-              <div><h4>I co-built</h4><p>A system that distills successful and failed trajectories into a hierarchical SkillBank, retrieves general and task-specific skills during interaction, and updates the bank when validation failures reveal missing knowledge.</p></div>
-              <div><h4>Hard part</h4><p>Raw trajectory memory is long, redundant, and noisy. The system had to compress experience into reusable procedural knowledge without losing the task-specific details needed for action.</p></div>
-              <div><h4>Result</h4><p>Across ALFWorld, WebShop, and search-augmented QA, SkillRL improved over strong baselines by roughly 15.3% overall. On ALFWorld, success increased from GRPO's 77.6% to 89.9%.</p></div>
-              <div><h4>Takeaway</h4><p>Agent memory becomes more useful when it stores abstractions that can change—not transcripts that only grow.</p></div>
-            </div>
-            <div class="build-links"><a href="https://arxiv.org/abs/2602.08234" target="_blank" rel="noreferrer">Paper</a><a href="https://github.com/aiming-lab/SkillRL" target="_blank" rel="noreferrer">Code</a></div>
-          </article>
+<section>
+  <h2><span aria-hidden="true">🏫</span> Education</h2>
+  <ul class="timeline">
+    <li><span class="date">2025/09 – 2027/03</span><div><b>The University of Chicago</b><br>M.S. in Data Science (Artificial Intelligence), expected 2027</div></li>
+    <li><span class="date">2023/09 – 2024/01</span><div><b>The University of Hong Kong</b><br>Exchange student in Statistics</div></li>
+    <li><span class="date">2020/09 – 2024/07</span><div><b>University of Nottingham</b><br>B.Sc. in Statistics</div></li>
+  </ul>
+</section>
 
-          <article class="build-item" id="know2say">
-            <header class="build-header">
-              <p class="build-index">08 / 08 · 2026 · First author</p>
-              <h3>Know2Say / BAEE</h3>
-              <p class="build-subtitle">A black-box early-exit system for reasoning models.</p>
-            </header>
-            <div class="build-story">
-              <div><h4>I built</h4><p>A behavioral probing framework that detects when an answer is already recoverable from partial reasoning, and Black-box Adaptive Early Exit, which uses free continuations for both detection and answer extraction.</p></div>
-              <div><h4>Hard part</h4><p>Forced extraction often failed even when free continuations already recovered the correct answer. The stopping method had to avoid changing the model's continuation distribution at exactly the moment it tried to save computation.</p></div>
-              <div><h4>Result</h4><p>Across five model configurations and three benchmarks, BAEE reduced serial generation by 70–78% while improving accuracy by 1–5 percentage points; thinking-mode models gained as much as 5.8 points.</p></div>
-              <div><h4>Takeaway</h4><p>A model can have a recoverable answer before it can obey a prompt to state that answer. Early-exit systems must account for the distribution shift they introduce.</p></div>
-            </div>
-            <div class="build-links"><a href="https://arxiv.org/abs/2604.06613" target="_blank" rel="noreferrer">Paper</a><a href="https://github.com/EdWangLoDaSc/know2say" target="_blank" rel="noreferrer">Code</a></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
-        <article class="experience-item"><div class="item-heading"><h3>Meituan, LongCat</h3><span>Jun. 2026 — Present</span></div><p class="role">Foundation-Model Agentic Coding</p><p>I work on rollout-aware on-policy distillation, hierarchical agentic reinforcement learning, and executable data environments for coding and computer-use agents.</p><a class="detail-link" href="experience/meituan/">Read details</a></article>
-        <article class="experience-item"><div class="item-heading"><h3>Tencent, CDG Advertising</h3><span>Jun. 2025 — Sep. 2025</span></div><p class="role">RL for Recommendation</p><p>I built and deployed a reinforcement-learning system for personalized multi-objective ad ranking, validated through a large-scale online experiment.</p><a class="detail-link" href="experience/tencent/">Read details</a></article>
-        <article class="experience-item"><div class="item-heading"><h3>Microsoft AI</h3><span>Jan. 2025 — Jun. 2025</span></div><p class="role">Foundation-Model Post-Training</p><p>I proposed Text2Grad, a framework that converts natural-language feedback into span-level learning signals for more precise and data-efficient RLHF.</p><a class="detail-link" href="experience/microsoft/">Read details</a></article>
-        <article class="experience-item"><div class="item-heading"><h3>ByteDance, Doubao-Trae</h3><span>Sep. 2024 — Jan. 2025</span></div><p class="role">LLM Application Algorithms</p><p>I developed automated evaluation, reverse-distillation data pipelines, and step-level preference optimization for coding assistants.</p><a class="detail-link" href="experience/bytedance/">Read details</a></article>
-        <article class="experience-item"><div class="item-heading"><h3>Xiaohongshu, Hi-Lab</h3><span>Jul. 2024 — Sep. 2024</span></div><p class="role">Foundation-Model Evaluation</p><p>I contributed to OpenCompass and designed multimodal evaluation tasks for visual similarity, aesthetics, OCR, and structured extraction.</p><a class="detail-link" href="experience/xiaohongshu/">Read details</a></article>
-      </section>
-
-      <section id="publications" aria-labelledby="publications-title">
-        <h2 id="publications-title">Publications</h2>
-        <p class="note">* Equal contribution. † Corresponding author.</p>
-        <ol class="publication-list">
-          <li><p class="paper-title">DivOPD: Rollout-Aware Batch Composition for On-Policy Distillation of Multi-Turn Agents</p><p><strong>Hanyang Wang</strong>, Zeyuan Liu, Jingqing Ruan, Zhengyu Chen, Zhizhao Zeng</p><p class="venue">Under review, 2027.</p></li>
-          <li><p class="paper-title">BiPACE: Bisimulation-Guided Policy Optimization with Action Counterfactual Estimation for LLM Agents</p><p><strong>Hanyang Wang</strong>, Weijieying Ren, Yuxiang Zhang, Ding Cao, Zhizhao Zeng, Ke Zeng, Tianxiang Zhao</p><p class="venue">Preprint, 2026.</p><p class="paper-links"><a href="https://arxiv.org/abs/2606.25556" target="_blank" rel="noreferrer">[arXiv]</a> / <a href="https://github.com/TianxiangZhao/BiPACE" target="_blank" rel="noreferrer">[code]</a></p></li>
-          <li><p class="paper-title">The Detection-Extraction Gap: Models Know the Answer Before They Can Say It</p><p><strong>Hanyang Wang</strong>, Mingxuan Zhu</p><p class="venue">Preprint, 2026.</p><p class="paper-links"><a href="https://arxiv.org/abs/2604.06613" target="_blank" rel="noreferrer">[arXiv]</a> / <a href="https://github.com/EdWangLoDaSc/know2say" target="_blank" rel="noreferrer">[code]</a></p></li>
-          <li><p class="paper-title">SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning</p><p>Peng Xia*, Jianwen Chen*, <strong>Hanyang Wang*</strong>, Jiaqi Liu, Kaide Zeng, Yu Wang, et al.</p><p class="venue">ICLR 2026 LLA.</p><p class="paper-links"><a href="https://arxiv.org/abs/2602.08234" target="_blank" rel="noreferrer">[arXiv]</a> / <a href="https://github.com/aiming-lab/SkillRL" target="_blank" rel="noreferrer">[code]</a></p></li>
-          <li><p class="paper-title">Text2Grad: Reinforcement Learning from Natural Language Feedback</p><p><strong>Hanyang Wang</strong>, Lu Wang†, Chaoyun Zhang, Tianjun Mao, Si Qin, Qingwei Lin, et al.</p><p class="venue">International Conference on Learning Representations (ICLR), 2026.</p><p class="paper-links"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/52fbb930ec6941099f1384321d8b9461-Abstract-Conference.html" target="_blank" rel="noreferrer">[paper]</a> / <a href="https://arxiv.org/abs/2505.22338" target="_blank" rel="noreferrer">[arXiv]</a> / <a href="https://github.com/microsoft/Text2Grad" target="_blank" rel="noreferrer">[code]</a></p></li>
-          <li><p class="paper-title">Dynamical System Prediction from Sparse Observations Using Deep Neural Networks with Voronoi Tessellation and Physics Constraint</p><p><strong>Hanyang Wang</strong>, Hao Zhou, Sibo Cheng</p><p class="venue">Computer Methods in Applied Mechanics and Engineering, 432:117339, 2024.</p><p class="paper-links"><a href="https://doi.org/10.1016/j.cma.2024.117339" target="_blank" rel="noreferrer">[DOI]</a> / <a href="https://arxiv.org/abs/2409.00458" target="_blank" rel="noreferrer">[arXiv]</a></p></li>
-          <li><p class="paper-title">Prob-cGAN: A Probabilistic Conditional Generative Adversarial Network for LSD1 Inhibitor Activity Prediction</p><p><strong>Hanyang Wang</strong></p><p class="venue">Preprint, 2024.</p><p class="paper-links"><a href="https://arxiv.org/abs/2411.15483" target="_blank" rel="noreferrer">[arXiv]</a></p></li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
-        <div class="education-item"><div class="item-heading"><h3>University of Chicago</h3><span>2025 — 2026</span></div><p>M.S. in Data Science (Artificial Intelligence)</p></div>
-        <div class="education-item"><div class="item-heading"><h3>University of Hong Kong</h3><span>2023 — 2024</span></div><p>Exchange Student in Statistics</p></div>
-        <div class="education-item"><div class="item-heading"><h3>University of Nottingham</h3><span>2020 — 2024</span></div><p>B.Sc. in Statistics</p></div>
-      </section>
-      <footer>
-        <p>© 2026 Hanyang Wang</p>
-        <p>Last updated September 2026</p>
-      </footer>
-    </main>
-  </body>
+<section>
+  <h2><span aria-hidden="true">🏆</span> Honors &amp; Awards</h2>
+  <ul>
+    <li>KAUST Visiting Student Research Program Fellowship, 2023</li>
+    <li>Turing Scheme Mobility Grant, funded by the UK government</li>
+    <li>University of Nottingham Study Abroad Scholarship</li>
+  </ul>
+</section>
+</main>
+</div>
+</div>
+</body>
 </html>

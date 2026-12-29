@@ -40,7 +40,7 @@ a:hover { color: var(--title); text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--title); outline-offset: 3px; border-radius: 3px; }
 .hl { color: var(--accent); font-style: normal; font-weight: 650; }
 
-.columns { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 60px; align-items: start; }
+.columns { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 44px; align-items: start; }
 
 /* Sidebar */
 aside { position: sticky; top: 40px; }
@@ -48,7 +48,7 @@ aside img { display: block; width: 100%; height: auto; margin-bottom: 20px; bord
 .facts { font-size: 16px; line-height: 1.5; }
 .facts p { margin-bottom: 10px; }
 .facts strong { color: var(--muted); font-size: 14px; font-weight: 500; }
-.facts a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.facts a { color: inherit; font-size: 14px; text-decoration: none; overflow-wrap: anywhere; }
 .facts a:hover { color: var(--title); text-decoration: underline; }
 aside nav { display: grid; gap: 8px; margin-top: 20px; }
 .card { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; color: #4b4843; font-size: 16px; line-height: 1.4; text-decoration: none; transition: filter .15s; }
@@ -89,7 +89,7 @@ article p:nth-of-type(1) b { color: var(--text); }
 
 footer { margin: 72px 0 0 260px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
 
-@media (max-width: 860px) { .columns { gap: 40px; } footer { margin-left: 240px; } .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; } .date br { display: none; } }
+@media (max-width: 860px) { .columns { gap: 40px; } footer { margin-left: 256px; } .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; } .date br { display: none; } }
 
 @media (max-width: 760px) {
   body { font-size: 17px; }
@@ -99,7 +99,7 @@ footer { margin: 72px 0 0 260px; padding-top: 18px; border-top: 1px solid var(--
   h2 { font-size: 22px; }
   h3 { font-size: 17px; }
   .columns { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  aside { position: static; display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 18px; align-items: center; }
+  aside { position: static; display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; align-items: center; }
   aside img { margin: 0; }
   .facts p { margin-bottom: 6px; }
   .facts p:last-child { margin-bottom: 0; }
